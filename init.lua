@@ -73,11 +73,3 @@ if vim.g.receiveupdates == true then
 		}
 	)
 end
-
-if (vim.g.user42 ~= "SET YOUR USER UP") then
-	vim.notify("Welcome back " .. vim.g.user42 .. "! :)\nUse 'space-T' to switch between themes.", vim.log.levels.INFO,
-		{ title = "42-Nvim" })
-else
-	vim.notify("If you see this you haven't configured your stuff!\nDon't forget to take a peek at your ~/.config/nvim",
-		vim.log.levels.ERROR, { title = "42-Nvim" })
-end
