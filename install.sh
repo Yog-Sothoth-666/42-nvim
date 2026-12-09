@@ -86,6 +86,27 @@ EOF
 	echo "clangd flags set."
 }
 
+win32yank() {
+	if ! grep -qi microsoft /proc/version 2>/dev/null; then
+		echo "Not running under WSL, skipping win32yank."
+		return
+	fi
+	if command -v win32yank.exe &>/dev/null; then
+		echo "win32yank already installed."
+		return
+	fi
+	echo "Installing win32yank (WSL clipboard support)..."
+	TMPD="$(mktemp -d)"
+	mkdir -p "$HOME/.local/bin"
+	curl -fsSLo "$TMPD/win32yank.zip" https://github.com/equalsraf/win32yank/releases/download/v0.1.1/win32yank-x64.zip \
+		&& unzip -o -q "$TMPD/win32yank.zip" win32yank.exe -d "$TMPD" \
+		&& command install -m 755 "$TMPD/win32yank.exe" "$HOME/.local/bin/win32yank.exe" \
+		&& echo "win32yank installed to ~/.local/bin." \
+		|| echo "WARNING: Could not install win32yank. Yanking to the Windows clipboard will not work."
+	rm -rf "$TMPD"
+	[[ ":$PATH:" == *":$HOME/.local/bin:"* ]] || echo "WARNING: ~/.local/bin is not in your PATH. Add it so Neovim can find win32yank."
+}
+
 install() {
 	until [[ "$ANSWER" =~ [yY][eE][sS] || "$ANSWER" =~ [yY] ]]; do
 		read -p "Please enter your GitHub login: " GITNAME
@@ -252,6 +273,8 @@ install() {
 		esac
 	done
 
+	win32yank
+
 	echo "All done!"
 
 	echo "Checking dependencies..."
@@ -279,10 +302,13 @@ case "$1" in
 	"cflags")
 		clangd_flags
 	;;
+	"clipboard")
+		win32yank
+	;;
 	"install")
 		install
 	;;
-	*) echo "Available uses: 'update', 'cflags', 'install'"
+	*) echo "Available uses: 'update', 'cflags', 'clipboard', 'install'"
 	;;
 esac
 cd $OLDPATH
