@@ -5,6 +5,24 @@ local luasnip = require 'luasnip'
 require('luasnip.loaders.from_vscode').lazy_load()
 luasnip.config.setup {}
 
+-- nvim-cmp's docs popup still calls vim.lsp.util.stylize_markdown(), which is
+-- deprecated and gets removed in Neovim 0.14. Replace it with a treesitter version.
+-- Can be dropped once nvim-cmp stops using it.
+---@diagnostic disable-next-line: duplicate-set-field
+vim.lsp.util.stylize_markdown = function(bufnr, contents, opts)
+	local lines = vim.split(table.concat(contents, '\n'), '\n', { trimempty = true })
+	-- Draw `---` separators as a full-width divider
+	local width = vim.lsp.util._make_floating_popup_size(lines, opts)
+	for i, line in ipairs(lines) do
+		if line:match '^%-%-%-+%s*$' then
+			lines[i] = string.rep('─', width)
+		end
+	end
+	vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+	vim.treesitter.start(bufnr, 'markdown')
+	return lines
+end
+
 cmp.setup {
 	snippet = {
 		expand = function(args)
