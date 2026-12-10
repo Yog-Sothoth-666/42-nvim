@@ -77,13 +77,25 @@ Here's a little peek at the folder structure:
     │	├─ ts_languages.lua <<-- This file tells Tree-Sitter which languages should have syntax highlighting compiled/enabled.
     │	└─ init.lua -- Don't touch this, it's used to load all the config.
     └─ plugins
-	├─ 42 -- The init.lua file in this folder loads the 42Stdheader (Lausanne, by default. Change this if you are not from Lausanne!)
+	├─ 42 -- The init.lua file in this folder loads the 42Stdheader (standard `########.fr`, by default. See "42 header" below if you are from Lausanne!)
 	├─ builtin -- This folder contains all the built-in plugins that make 42-Nvim what it is. Don't touch as it might get modified.
 	├─ custom <<-- This is where you want to add your lua files to add custom plugins. An example file lives there.
 	├─ extras <<-- This folder stores plugins that have either been used in the past and kept around OR plugins I have used during testing but kept disabled.
 	├─ themes -- This folder contains all the current themes. You may add your own or delete those you don't use.
 	└─ init.lua -- Do not touch this either, it's used to load all of the plugins.
 ```
+
+---
+## 42 header
+This fork uses the standard 42 header (`########.fr`) instead of the Lausanne one (`LAUSANNE.ch`). Press `<F1>` or run `:Stdheader` to insert it.
+
+If you already had this config installed, pull the changes and run this in Neovim to switch to the standard header, then restart it:
+```vim
+:Lazy update 42header-ls
+```
+Files with the old header are corrected the next time you edit and save them.
+
+If you are from Lausanne, remove the `branch = 'stdheader-fixes'` line in `lua/plugins/42/42-plugins.lua` and run the same command.
 
 ---
 ## Keybinds?? Where?? Help????
