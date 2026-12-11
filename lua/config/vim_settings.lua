@@ -126,11 +126,13 @@ vim.keymap.set('n', '<C-k>', '<C-w><Down>', { desc = 'Move focus to the lower wi
 vim.keymap.set('n', '<C-i>', '<C-w><Up>', { desc = 'Move focus to the upper window' })
 
 -- [[ Highlight on yank ]]
--- See `:help vim.highlight.on_yank()`
+-- See `:help vim.hl.hl_op()` (Neovim 0.13+, older versions use on_yank)
+local hl = vim.hl or vim.highlight
+local highlight_yank = hl.hl_op or hl.on_yank
 local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
 vim.api.nvim_create_autocmd('TextYankPost', {
 	callback = function()
-		vim.highlight.on_yank()
+		highlight_yank()
 	end,
 	group = highlight_group,
 	pattern = '*',
