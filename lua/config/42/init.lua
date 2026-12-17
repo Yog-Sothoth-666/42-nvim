@@ -6,7 +6,7 @@
 vim.g.user42 = 'ykhaldou'
 vim.g.mail42 = 'ykhaldou@student.1337.ma'
 
-require("norminette").setup({
+require("config.42.norminette").setup({
 	runOnSave = true,
 	maxErrorsToShow = 15,
 	-- NOTE: Edit this to true if you want integrated Normiette!

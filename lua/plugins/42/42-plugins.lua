@@ -13,5 +13,4 @@ return {
 		branch = 'stdheader-fixes', -- Remove this line if you are from Lausanne!
 	},
 	-- "42Paris/42header",
-	"hardyrafael17/norminette42.nvim"
 }
